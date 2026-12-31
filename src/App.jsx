@@ -15,6 +15,12 @@ import MusicControls from './components/MusicControls';
 import MobileAppNav from './components/MobileAppNav';
 import Footer from './components/Footer';
 import SharedCardOverlay from './components/SharedCardOverlay';
+import {
+  ChapterDivider,
+  CursorGoldenAura,
+  ScrollProgressBeam,
+  ShootingStarsLayer,
+} from './components/CinematicEffects';
 import { audioEngine } from './utils/audioEngine';
 import { parseSharedCardFromLocation } from './utils/shareCard';
 
@@ -103,8 +109,11 @@ export default function App() {
         onDismiss={handleDismissSharedCard}
       />
 
-      {/* Persistent Celestial Starfield & Floating Golden Dust */}
+      {/* Persistent Celestial Starfield, Shooting Stars & Scroll Progress */}
+      <ScrollProgressBeam />
       <StarParticles isMobile={isMobile} reducedMotion={reducedMotion} />
+      <ShootingStarsLayer isMobile={isMobile} reducedMotion={reducedMotion} />
+      <CursorGoldenAura isMobile={isMobile} reducedMotion={reducedMotion} />
 
       <Navbar />
 
@@ -115,35 +124,35 @@ export default function App() {
           onEnterNewYear={() => audioEngine.playChime()}
         />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="Chapter I · 2026" />
         <Memories reducedMotion={reducedMotion} />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="Gratitude" />
         <Gratitude reducedMotion={reducedMotion} />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="Reflection" />
         <Reflection />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="Midnight" />
         <Countdown
           audioEnabled={audioEnabled && !isMuted}
           isMobile={isMobile}
           reducedMotion={reducedMotion}
         />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="Wishes" />
         <Wishes />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="2027 Promise" />
         <PromiseCard />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="Greetings" />
         <GreetingGenerator />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="New Sunrise" />
         <Sunrise reducedMotion={reducedMotion} />
 
-        <div className="midnight-divider" />
+        <ChapterDivider label="Finale" />
         <Celebration
           isMobile={isMobile}
           reducedMotion={reducedMotion}

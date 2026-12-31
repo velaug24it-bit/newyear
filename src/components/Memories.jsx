@@ -74,10 +74,11 @@ export default function Memories({ reducedMotion = false }) {
       gsap.utils.toArray('.memory-card').forEach((card) => {
         gsap.fromTo(
           card,
-          { y: 48, opacity: 0 },
+          { y: 48, opacity: 0, filter: 'blur(4px)' },
           {
             y: 0,
             opacity: 1,
+            filter: 'blur(0px)',
             duration: 0.95,
             ease: 'power3.out',
             scrollTrigger: {
@@ -88,11 +89,29 @@ export default function Memories({ reducedMotion = false }) {
           }
         );
 
+        const mediaWrap = card.querySelector('.memory-media-wrap');
+        if (mediaWrap) {
+          gsap.fromTo(
+            mediaWrap,
+            { clipPath: 'inset(8% 4% 8% 4% round 16px)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 0px)',
+              duration: 1.1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 82%',
+                once: true,
+              },
+            }
+          );
+        }
+
         const img = card.querySelector('.memory-img');
         if (img) {
           gsap.fromTo(
             img,
-            { scale: 1.2 },
+            { scale: 1.22 },
             {
               scale: 1.12,
               ease: 'none',
@@ -174,7 +193,7 @@ export default function Memories({ reducedMotion = false }) {
                 id={`chapter-${chapter.id}`}
                 key={chapter.id}
                 onMouseEnter={() => setActiveChapter(idx)}
-                className="memory-card card-glass overflow-hidden rounded-3xl"
+                className="memory-card card-glass card-sheen overflow-hidden rounded-3xl"
               >
                 <div
                   className={`grid items-center lg:grid-cols-12 ${
@@ -182,7 +201,7 @@ export default function Memories({ reducedMotion = false }) {
                   }`}
                 >
                   {/* Cinematic Photograph */}
-                  <div className="relative lg:col-span-7 h-64 sm:h-80 lg:h-[400px] overflow-hidden">
+                  <div className="memory-media-wrap relative lg:col-span-7 h-64 sm:h-80 lg:h-[400px] overflow-hidden">
                     <img
                       src={chapter.image}
                       alt={chapter.title}

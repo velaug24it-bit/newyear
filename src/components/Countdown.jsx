@@ -69,7 +69,7 @@ export default function Countdown({
           src="/assets/new-year-2027/decorations/glow-ring.jpg"
           alt=""
           loading="lazy"
-          className="asset-deco-mask absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-20"
+          className="asset-deco-mask animate-spin-slow absolute left-1/2 top-1/2 h-[440px] w-[440px] opacity-25"
         />
         <div
           className="absolute inset-0"
@@ -113,15 +113,15 @@ export default function Countdown({
                 {timeBlocks.map((unit) => (
                   <div
                     key={unit.label}
-                    className="card-glass relative overflow-hidden rounded-3xl px-4 py-7 sm:py-10"
+                    className="card-glass card-sheen relative overflow-hidden rounded-3xl px-4 py-7 sm:py-10"
                   >
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5E5BE]/50 to-transparent" />
                     <motion.span
                       key={unit.value}
-                      initial={{ y: -8, opacity: 0.5 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ duration: 0.25 }}
-                      className="block font-display text-5xl font-semibold tabular-nums text-gold-gradient gold-glow sm:text-6xl md:text-7xl"
+                      initial={{ y: -10, opacity: 0.35, scale: 0.94 }}
+                      animate={{ y: 0, opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.32, ease: 'easeOut' }}
+                      className="block font-display text-4xl sm:text-6xl md:text-7xl font-semibold tabular-nums text-gold-gradient gold-glow"
                     >
                       {unit.value}
                     </motion.span>

@@ -125,10 +125,10 @@ export default function Gratitude({ reducedMotion = false }) {
             return (
               <motion.div
                 key={card.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.7, delay: card.delay * 0.6 }}
+                transition={{ duration: 0.75, delay: card.delay * 0.6 }}
                 animate={
                   reducedMotion
                     ? undefined
@@ -141,7 +141,7 @@ export default function Gratitude({ reducedMotion = false }) {
                         },
                       }
                 }
-                className="card-glass card-glass-hover group relative overflow-hidden rounded-3xl flex flex-col"
+                className="card-glass card-glass-hover card-sheen group relative overflow-hidden rounded-3xl flex flex-col"
               >
                 {/* Photographic Header */}
                 <div className="relative h-40 w-full overflow-hidden">

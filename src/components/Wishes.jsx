@@ -81,7 +81,7 @@ export default function Wishes() {
                 whileHover={{ y: -6 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => toggleWish(wish.id)}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border text-left transition-all duration-400 ${
+                className={`card-sheen group relative flex flex-col justify-between overflow-hidden rounded-3xl border text-left transition-all duration-400 ${
                   isSelected
                     ? 'border-[#F5E5BE]/70 bg-gradient-to-br from-[#D6AD60]/20 via-[#101A32]/85 to-[#05070D] shadow-[0_0_32px_rgba(214,173,96,0.2)]'
                     : 'card-glass border-[#D6AD60]/20 hover:border-[#D6AD60]/60'

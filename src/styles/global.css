@@ -197,6 +197,81 @@
   );
 }
 
+/* Shooting Stars */
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 229, 190, 0) 0%,
+    rgba(214, 173, 96, 0.65) 60%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  border-radius: 9999px;
+  opacity: 0;
+  transform: rotate(-28deg) translate3d(-160px, 0, 0);
+  animation: shooting-streak 7.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(245, 229, 190, 0.7));
+}
+
+@keyframes shooting-streak {
+  0%, 72% {
+    opacity: 0;
+    transform: rotate(-28deg) translate3d(-120px, 0, 0) scaleX(0.4);
+  }
+  78% {
+    opacity: 0.95;
+  }
+  92% {
+    opacity: 0;
+    transform: rotate(-28deg) translate3d(420px, 0, 0) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-28deg) translate3d(420px, 0, 0) scaleX(0.2);
+  }
+}
+
+/* Cinematic Golden Card Sheen Sweep */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 229, 190, 0.1) 50%,
+    transparent 100%
+  );
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.card-sheen:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+/* Orbital Slow Spin for Countdown Ring */
+.animate-spin-slow {
+  animation: spin-slow 38s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

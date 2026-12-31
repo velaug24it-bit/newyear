@@ -1,7 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Compass, Sparkles } from 'lucide-react';
 import ThreeDYear from './ThreeDYear';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero({
   isMobile = false,
@@ -16,26 +19,32 @@ export default function Hero({
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.fromTo(
         '.hero-eyebrow',
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9 }
+        { y: 20, opacity: 0, scale: 0.94 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.9 }
       )
         .fromTo(
           '.hero-title',
-          { y: 36, opacity: 0, letterSpacing: '0.26em' },
-          { y: 0, opacity: 1, letterSpacing: '0.14em', duration: 1.15 },
+          { y: 40, opacity: 0, letterSpacing: '0.28em', filter: 'blur(8px)' },
+          {
+            y: 0,
+            opacity: 1,
+            letterSpacing: '0.14em',
+            filter: 'blur(0px)',
+            duration: 1.2,
+          },
           '-=0.5'
         )
         .fromTo(
           '.hero-subtitle',
           { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9 },
+          { y: 0, opacity: 1, duration: 0.9, stagger: 0.14 },
           '-=0.65'
         )
         .fromTo(
           '.hero-3d-wrap',
-          { scale: 0.9, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 1.2 },
-          '-=0.6'
+          { scale: 0.88, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.25 },
+          '-=0.7'
         )
         .fromTo(
           '.hero-actions',
@@ -43,6 +52,20 @@ export default function Hero({
           { y: 0, opacity: 1, duration: 0.85 },
           '-=0.7'
         );
+
+      // Cinematic scroll-linked depth fade on Hero backdrop
+      gsap.to('.hero-backdrop-parallax', {
+        y: 80,
+        scale: 1.08,
+        opacity: 0.4,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8,
+        },
+      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -60,7 +83,7 @@ export default function Hero({
       className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-20 pb-20 sm:pt-24 sm:pb-16 px-4 sm:px-6"
     >
       {/* Layered Midnight Sky & Supplied Hero Asset Atmosphere */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div className="hero-backdrop-parallax pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         {/* Starry Midnight Sky Backdrop */}
         <img
           src="/assets/new-year-2027/hero/starry-sky.jpg"
