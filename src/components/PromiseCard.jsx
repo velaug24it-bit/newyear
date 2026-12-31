@@ -124,7 +124,7 @@ export default function PromiseCard() {
       id="promise"
       className="relative overflow-hidden py-24 sm:py-32 px-4 sm:px-6 lg:px-8"
     >
-      {/* Subtle Golden Dust & Note Card Decoration Backdrop */}
+      {/* Subtle Golden Dust Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <img
           src="/assets/new-year-2027/backgrounds/gold-dust.jpg"
@@ -241,7 +241,7 @@ export default function PromiseCard() {
             <div className="pt-2 flex flex-wrap gap-3">
               <button
                 type="submit"
-                className="btn-gold-primary inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs uppercase tracking-[0.18em]"
+                className="btn-gold-primary inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3.5 text-xs uppercase tracking-[0.18em]"
               >
                 <Eye className="h-4 w-4" />
                 <span>{previewExpanded ? 'Card Preview Updated' : 'Preview Promise Card'}</span>
@@ -255,20 +255,18 @@ export default function PromiseCard() {
               className={`relative overflow-hidden rounded-3xl border transition-all duration-500 p-7 sm:p-9 ${
                 previewExpanded
                   ? 'border-[#F5E5BE]/70 shadow-[0_0_50px_rgba(214,173,96,0.25)]'
-                  : 'border-[#D6AD60]/35 shadow-2xl'
+                  : 'border-[#D6AD60]/40 shadow-2xl'
               }`}
               style={{
                 background:
-                  'linear-gradient(155deg, #101A32 0%, #05070D 55%, #0e1629 100%)',
+                  'linear-gradient(155deg, #101A32 0%, #060913 58%, #0E172D 100%)',
               }}
             >
-              {/* Decorative Note Card & Laurel Texture */}
-              <img
-                src="/assets/new-year-2027/decorations/note-card.jpg"
-                alt=""
+              {/* Subtle Golden Glow & Laurel Crest */}
+              <div
+                className="pointer-events-none absolute -top-20 left-1/2 h-52 w-80 -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+                style={{ background: 'radial-gradient(circle, #D6AD60, transparent 70%)' }}
                 aria-hidden="true"
-                loading="lazy"
-                className="asset-bg-blend pointer-events-none absolute inset-0 h-full w-full opacity-15"
               />
               <img
                 src="/assets/new-year-2027/other/laurel.jpg"
@@ -312,7 +310,7 @@ export default function PromiseCard() {
                     <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D6AD60]">
                       Biggest 2027 Goal
                     </span>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#F5E5BE]/90">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#F5E5BE]/95">
                       {resolvedGoal}
                     </p>
                   </div>
@@ -329,12 +327,12 @@ export default function PromiseCard() {
               </div>
             </div>
 
-            {/* Download & Share Actions */}
-            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+            {/* Clean 2x2 Download & Share Button Grid */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={handleDownload}
-                className="btn-gold-primary col-span-2 sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-xs uppercase tracking-[0.16em]"
+                className="btn-gold-primary inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3.5 text-xs uppercase tracking-[0.16em]"
               >
                 {downloaded ? (
                   <>
@@ -344,7 +342,7 @@ export default function PromiseCard() {
                 ) : (
                   <>
                     <Download className="h-4 w-4" />
-                    <span>Download Card</span>
+                    <span>Download Card (PNG)</span>
                   </>
                 )}
               </button>
@@ -352,7 +350,7 @@ export default function PromiseCard() {
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="btn-gold-outline inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+                className="btn-gold-outline inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 <Share2 className="h-4 w-4 text-[#D6AD60]" />
                 <span>Share Card</span>
@@ -361,7 +359,7 @@ export default function PromiseCard() {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="btn-gold-outline inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+                className="btn-gold-outline inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 {copiedLink ? (
                   <>
@@ -379,7 +377,7 @@ export default function PromiseCard() {
               <button
                 type="button"
                 onClick={handleCopyText}
-                className="btn-gold-outline col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+                className="btn-gold-outline inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 {copiedText ? (
                   <>

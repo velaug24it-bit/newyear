@@ -171,7 +171,7 @@ export default function GreetingGenerator() {
             Wish Someone Special
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-[#A7C7E7]/90 sm:text-base">
-            Choose who you are thinking of as 2027 begins, personalize your greeting card, and share a direct link or card image that opens straight to their message.
+            Choose who you are thinking of as 2027 begins, personalize your greeting card, and share a direct link or downloadable PNG card.
           </p>
         </motion.div>
 
@@ -238,25 +238,30 @@ export default function GreetingGenerator() {
           </div>
 
           {/* Generated Greeting Card Preview */}
-          <div className="relative mt-7 overflow-hidden rounded-3xl border border-[#D6AD60]/40 bg-gradient-to-br from-[#101A32]/85 to-[#05070D]/95 p-6 sm:p-9 shadow-2xl">
-            <img
-              src="/assets/new-year-2027/decorations/note-card.jpg"
-              alt=""
+          <div
+            className="relative mt-7 overflow-hidden rounded-3xl border border-[#D6AD60]/45 p-7 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+            style={{
+              background:
+                'linear-gradient(155deg, #101A32 0%, #060913 58%, #0E172D 100%)',
+            }}
+          >
+            {/* Subtle Golden Ambient Glow & Laurel Emblem */}
+            <div
+              className="pointer-events-none absolute -top-20 left-1/2 h-56 w-96 -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+              style={{ background: 'radial-gradient(circle, #D6AD60, transparent 70%)' }}
               aria-hidden="true"
-              loading="lazy"
-              className="asset-bg-blend pointer-events-none absolute inset-0 h-full w-full opacity-12"
             />
             <img
               src="/assets/new-year-2027/other/laurel.jpg"
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="asset-deco-mask pointer-events-none absolute right-5 bottom-4 h-20 w-20 opacity-35"
+              className="asset-deco-mask pointer-events-none absolute right-5 bottom-4 h-24 w-24 opacity-35"
             />
-            <div className="pointer-events-none absolute inset-2.5 rounded-2xl border border-[#D6AD60]/20" />
+            <div className="pointer-events-none absolute inset-3 rounded-2xl border border-[#D6AD60]/25" />
 
             <div className="relative z-10">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6AD60]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>2027 Greeting Card · {recipientInfo.label}</span>
@@ -265,7 +270,7 @@ export default function GreetingGenerator() {
                 <button
                   type="button"
                   onClick={handleNextMessage}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D6AD60]/35 bg-[#05070D]/50 px-3 py-1 text-xs font-medium text-[#F5E5BE] transition-colors hover:bg-[#D6AD60]/15"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D6AD60]/40 bg-[#05070D]/70 px-3.5 py-1.5 text-xs font-medium text-[#F5E5BE] transition-colors hover:border-[#F5E5BE] hover:bg-[#D6AD60]/15"
                 >
                   <RefreshCw className="h-3 w-3 text-[#D6AD60]" />
                   <span>Another Message</span>
@@ -279,7 +284,7 @@ export default function GreetingGenerator() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.35 }}
-                  className="whitespace-pre-line font-serif text-lg italic leading-relaxed text-[#F5E5BE]/95 sm:text-xl"
+                  className="whitespace-pre-line font-serif text-xl italic leading-relaxed text-white sm:text-2xl pr-4 sm:pr-16"
                 >
                   {formattedGreeting}
                 </motion.div>
@@ -288,29 +293,38 @@ export default function GreetingGenerator() {
           </div>
 
           {/* Action Buttons */}
-          <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center sm:justify-end gap-3">
             <button
               type="button"
               onClick={handleDownloadCard}
-              className="btn-gold-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+              className="btn-gold-primary inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-xs uppercase tracking-[0.16em]"
             >
               {downloaded ? (
                 <>
-                  <Check className="h-4 w-4 text-emerald-300" />
-                  <span>Saved PNG</span>
+                  <Check className="h-4 w-4" />
+                  <span>Downloaded PNG</span>
                 </>
               ) : (
                 <>
-                  <Download className="h-4 w-4 text-[#D6AD60]" />
-                  <span>Save Card</span>
+                  <Download className="h-4 w-4" />
+                  <span>Download Card</span>
                 </>
               )}
             </button>
 
             <button
               type="button"
+              onClick={handleShare}
+              className="btn-gold-outline inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+            >
+              <Share2 className="h-4 w-4 text-[#D6AD60]" />
+              <span>Share Card</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleCopyLink}
-              className="btn-gold-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+              className="btn-gold-outline inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
             >
               {copiedLink ? (
                 <>
@@ -328,7 +342,7 @@ export default function GreetingGenerator() {
             <button
               type="button"
               onClick={handleCopyText}
-              className="btn-gold-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+              className="btn-gold-outline inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
             >
               {copiedText ? (
                 <>
@@ -343,22 +357,13 @@ export default function GreetingGenerator() {
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={handleShare}
-              className="btn-gold-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em]"
-            >
-              <Share2 className="h-4 w-4" />
-              <span>Share Card</span>
-            </button>
-
             <a
               href={`mailto:?subject=${encodeURIComponent(
                 'Happy New Year 2027 ✨'
               )}&body=${encodeURIComponent(
                 `${formattedGreeting}\n\nOpen your 2027 Greeting Card:\n${getShareUrl()}`
               )}`}
-              className="btn-gold-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em]"
+              className="btn-gold-outline inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
             >
               <Send className="h-4 w-4 text-[#D6AD60]" />
               <span>Email</span>

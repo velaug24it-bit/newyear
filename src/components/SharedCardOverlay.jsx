@@ -104,11 +104,10 @@ export default function SharedCardOverlay({ sharedCard, onDismiss }) {
               'linear-gradient(155deg, #101A32 0%, #05070D 58%, #0e1629 100%)',
           }}
         >
-          <img
-            src="/assets/new-year-2027/decorations/note-card.jpg"
-            alt=""
+          <div
+            className="pointer-events-none absolute -top-20 left-1/2 h-56 w-96 -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #D6AD60, transparent 70%)' }}
             aria-hidden="true"
-            className="asset-bg-blend pointer-events-none absolute inset-0 h-full w-full opacity-15"
           />
           <img
             src="/assets/new-year-2027/other/laurel.jpg"

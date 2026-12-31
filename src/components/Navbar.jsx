@@ -59,24 +59,24 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+        <nav className="hidden xl:flex items-center gap-6" aria-label="Primary Navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-xs font-medium uppercase tracking-[0.18em] text-[#F5E5BE]/80 transition-colors hover:text-[#D6AD60]"
+              className="whitespace-nowrap text-xs font-medium uppercase tracking-[0.16em] text-[#F5E5BE]/80 transition-colors hover:text-[#D6AD60]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href="#celebration"
             onClick={(e) => handleLinkClick(e, '#celebration')}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#D6AD60]/50 bg-[#D6AD60]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5E5BE] transition-all hover:bg-[#D6AD60] hover:text-[#05070D]"
+            className="hidden sm:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-[#D6AD60]/50 bg-[#D6AD60]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5E5BE] transition-all hover:bg-[#D6AD60] hover:text-[#05070D]"
           >
             2027 Finale
           </a>
@@ -84,7 +84,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#D6AD60]/30 bg-[#101A32]/70 text-[#F5E5BE]"
+            className="inline-flex xl:hidden h-10 w-10 items-center justify-center rounded-full border border-[#D6AD60]/30 bg-[#101A32]/70 text-[#F5E5BE]"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -100,7 +100,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden overflow-hidden border-t border-[#D6AD60]/20 bg-[#05070D]/95 backdrop-blur-xl"
+            className="xl:hidden overflow-hidden border-t border-[#D6AD60]/20 bg-[#05070D]/95 backdrop-blur-xl"
             aria-label="Mobile Navigation"
           >
             <div className="flex flex-col space-y-1 px-6 py-5">
