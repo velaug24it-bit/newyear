@@ -1,10 +1,10 @@
 /**
- * Audio engine powered by the original supplied WAV assets:
- * - /assets/new-year-2027/audio/new-year-ambient-original.wav
- * - /assets/new-year-2027/audio/new-year-chime-original.wav
+ * Audio engine powered by the supplied audio assets:
+ * - /assets/new-year-2027/audio/as_it_was_ringtone_2.mp3 (background music)
+ * - /assets/new-year-2027/audio/new-year-chime-original.wav (celebration chime)
  * Never auto-plays before explicit user interaction.
  */
-const AMBIENT_SRC = '/assets/new-year-2027/audio/new-year-ambient-original.wav';
+const AMBIENT_SRC = '/assets/new-year-2027/audio/as_it_was_ringtone_2.mp3';
 const CHIME_SRC = '/assets/new-year-2027/audio/new-year-chime-original.wav';
 
 class MidnightAudioEngine {
