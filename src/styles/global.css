@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-midnight: #05070D;
+  --bg-navy: #101A32;
+  --gold-royal: #D6AD60;
+  --gold-champagne: #F5E5BE;
+  --text-white: #FFFFFF;
+  --accent-softblue: #A7C7E7;
+}
+
+@layer base {
+  html {
+    background-color: #05070D;
+    color: #FFFFFF;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #05070D;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-serif-luxury {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+}
+
+/* Custom Golden Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D6AD60 0%, #8a6b2f 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F5E5BE;
+}
+
+/* Golden Typography Shimmer & Glow */
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #F5E5BE 0%,
+    #D6AD60 35%,
+    #FFF4D6 55%,
+    #B68938 80%,
+    #F5E5BE 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #D6AD60 0%,
+    #F5E5BE 25%,
+    #FFFFFF 45%,
+    #D6AD60 65%,
+    #F5E5BE 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-flow 6s linear infinite;
+}
+
+@keyframes shimmer-flow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+.gold-glow {
+  text-shadow: 0 0 28px rgba(214, 173, 96, 0.35), 0 0 60px rgba(245, 229, 190, 0.15);
+}
+
+.card-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 26, 50, 0.62) 0%,
+    rgba(5, 7, 13, 0.85) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(214, 173, 96, 0.22);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(245, 229, 190, 0.12);
+}
+
+.card-glass-hover {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s ease,
+              box-shadow 0.45s ease;
+}
+
+.card-glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245, 229, 190, 0.55);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 35px rgba(214, 173, 96, 0.16),
+    inset 0 1px 0 rgba(245, 229, 190, 0.25);
+}
+
+.btn-gold-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #D6AD60 0%, #F5E5BE 50%, #C59643 100%);
+  color: #05070D;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px rgba(214, 173, 96, 0.28);
+}
+
+.btn-gold-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(214, 173, 96, 0.45);
+}
+
+.btn-gold-outline {
+  border: 1px solid rgba(214, 173, 96, 0.5);
+  background: rgba(16, 26, 50, 0.42);
+  color: #F5E5BE;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.btn-gold-outline:hover {
+  border-color: #F5E5BE;
+  background: rgba(214, 173, 96, 0.14);
+  box-shadow: 0 0 28px rgba(214, 173, 96, 0.22);
+}
+
+/* Asset Framing Helpers: cleanly crop & blend dark-backed board cutouts */
+.asset-photo-crop {
+  object-fit: cover;
+  object-position: 50% 48%;
+  transform: scale(1.13);
+}
+
+.asset-bg-blend {
+  object-fit: cover;
+  object-position: 50% 40%;
+  transform: scale(1.28);
+  mix-blend-mode: screen;
+}
+
+.asset-deco-mask {
+  object-fit: cover;
+  object-position: 50% 40%;
+  transform: scale(1.36);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 74%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 74%);
+}
+
+/* Soft radial midnight aura */
+.midnight-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 173, 96, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-gold-shimmer {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
