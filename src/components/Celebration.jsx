@@ -25,7 +25,7 @@ export default function Celebration({
   return (
     <section
       id="celebration"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-24 px-4 sm:px-6"
+      className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden py-20 pb-28 sm:py-24 px-4 sm:px-6"
     >
       {/* Supplied City Fireworks, Bokeh & Gold Dust Atmospheric Layers */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">

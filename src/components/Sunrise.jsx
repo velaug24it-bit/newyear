@@ -68,7 +68,7 @@ export default function Sunrise({ reducedMotion = false }) {
     <section
       id="sunrise"
       ref={sectionRef}
-      className="relative flex min-h-[92vh] items-center justify-center overflow-hidden py-28 px-4 sm:px-6"
+      className="relative flex min-h-[85dvh] sm:min-h-[92vh] items-center justify-center overflow-hidden py-24 sm:py-28 px-4 sm:px-6"
     >
       {/* Layered Golden Sunrise Visuals + Supplied Sunrise & Mountains Assets */}
       <div

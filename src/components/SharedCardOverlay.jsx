@@ -60,7 +60,7 @@ export default function SharedCardOverlay({ sharedCard, onDismiss }) {
       role="dialog"
       aria-modal="true"
       aria-label={isPromise ? 'Shared 2027 Promise Card' : 'Shared 2027 Greeting Card'}
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#05070D]/95 p-4 sm:p-6 backdrop-blur-xl"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#05070D]/95 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 backdrop-blur-xl"
     >
       {/* Subtle Golden Ambient Glow */}
       <div

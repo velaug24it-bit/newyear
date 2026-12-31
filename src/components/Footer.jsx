@@ -3,7 +3,7 @@ import { ArrowUp, Sparkles } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-[#D6AD60]/20 bg-[#05070D]/95 py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="relative z-10 border-t border-[#D6AD60]/20 bg-[#05070D]/95 pt-12 pb-28 md:pb-12 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6AD60]">

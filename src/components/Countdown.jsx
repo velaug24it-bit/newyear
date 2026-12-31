@@ -42,7 +42,7 @@ export default function Countdown({
   return (
     <section
       id="countdown"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-24 px-4 sm:px-6"
+      className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden py-20 sm:py-24 px-4 sm:px-6"
     >
       {/* Supplied Midnight Blue & Fireworks Backdrop Layers */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">

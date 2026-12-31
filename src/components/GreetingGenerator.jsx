@@ -228,7 +228,7 @@ export default function GreetingGenerator() {
                 onChange={(e) => setRecipientName(e.target.value)}
                 placeholder="e.g., Mom & Dad, Rohan, Ms. Nair"
                 maxLength={60}
-                className="mt-1.5 w-full rounded-xl border border-[#D6AD60]/20 bg-[#05070D]/75 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#D6AD60]/20 bg-[#05070D]/75 px-4 py-2.5 text-base sm:text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
               />
             </div>
 
@@ -246,7 +246,7 @@ export default function GreetingGenerator() {
                 onChange={(e) => setSenderName(e.target.value)}
                 placeholder="e.g., With love, Arjun"
                 maxLength={60}
-                className="mt-1.5 w-full rounded-xl border border-[#D6AD60]/20 bg-[#05070D]/75 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#D6AD60]/20 bg-[#05070D]/75 px-4 py-2.5 text-base sm:text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
               />
             </div>
           </div>
@@ -279,7 +279,7 @@ export default function GreetingGenerator() {
               onChange={(e) => setCustomMessage(e.target.value)}
               placeholder="Type your own heartfelt 2027 wishes here, or leave blank to use the suggested message below..."
               maxLength={420}
-              className="mt-1.5 w-full rounded-xl border border-[#D6AD60]/20 bg-[#05070D]/75 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none resize-none"
+              className="mt-1.5 w-full rounded-xl border border-[#D6AD60]/20 bg-[#05070D]/75 px-4 py-3 text-base sm:text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none resize-none"
             />
           </div>
 

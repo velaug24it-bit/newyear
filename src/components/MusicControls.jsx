@@ -13,7 +13,7 @@ export default function MusicControls({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-50 flex flex-col items-end gap-2 md:bottom-6 md:right-6">
       {expanded && (
         <div className="card-glass flex items-center gap-3 rounded-2xl px-4 py-3 text-xs text-[#F5E5BE] shadow-2xl">
           <span className="text-[11px] uppercase tracking-[0.14em] text-[#A7C7E7]">

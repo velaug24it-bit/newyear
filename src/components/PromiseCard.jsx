@@ -180,7 +180,7 @@ export default function PromiseCard() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Aarav, Maya, or leave blank"
                 maxLength={60}
-                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-base sm:text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
               />
             </div>
 
@@ -198,7 +198,7 @@ export default function PromiseCard() {
                 onChange={(e) => setGoal(e.target.value)}
                 placeholder="e.g., Launch my creative studio, run a half-marathon, master a new skill"
                 maxLength={140}
-                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-base sm:text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
               />
             </div>
 
@@ -216,7 +216,7 @@ export default function PromiseCard() {
                 onChange={(e) => setPromise(e.target.value)}
                 placeholder="e.g., I promise to stop shrinking my dreams out of fear and celebrate my small steps."
                 maxLength={240}
-                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none resize-none"
+                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-base sm:text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none resize-none"
               />
             </div>
 
@@ -234,7 +234,7 @@ export default function PromiseCard() {
                 onChange={(e) => setThankYou(e.target.value)}
                 placeholder="e.g., My mother, my best friend, my mentor"
                 maxLength={100}
-                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-[#D6AD60]/25 bg-[#05070D]/70 px-4 py-3 text-base sm:text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none"
               />
             </div>
 

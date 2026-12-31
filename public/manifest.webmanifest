@@ -1,0 +1,18 @@
+{
+  "name": "THE NEXT CHAPTER – WELCOME 2027",
+  "short_name": "2027 Chapter",
+  "description": "Yesterday made us stronger. Today gives us hope. Tomorrow is ours to create.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070D",
+  "theme_color": "#05070D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-2027.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

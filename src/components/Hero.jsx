@@ -57,7 +57,7 @@ export default function Hero({
     <section
       id="hero"
       ref={containerRef}
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-24 pb-16 px-4 sm:px-6"
+      className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-20 pb-20 sm:pt-24 sm:pb-16 px-4 sm:px-6"
     >
       {/* Layered Midnight Sky & Supplied Hero Asset Atmosphere */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
@@ -117,24 +117,24 @@ export default function Hero({
           <span>GOODBYE 2026. HELLO 2027.</span>
         </div>
 
-        <h1 className="hero-title font-display text-4xl font-semibold uppercase tracking-[0.14em] text-gold-shimmer gold-glow sm:text-6xl lg:text-7xl">
+        <h1 className="hero-title font-display text-3xl font-semibold uppercase tracking-[0.12em] text-gold-shimmer gold-glow sm:text-6xl sm:tracking-[0.14em] lg:text-7xl">
           THE NEXT CHAPTER
         </h1>
 
-        <p className="hero-subtitle mt-4 max-w-2xl font-serif text-xl italic text-[#F5E5BE]/90 sm:text-2xl">
+        <p className="hero-subtitle mt-3 sm:mt-4 max-w-2xl font-serif text-lg italic text-[#F5E5BE]/90 sm:text-2xl">
           Every ending is simply a new beginning.
         </p>
 
         {/* Three.js 3D Golden 2027 Sculpture framed with decorative glow-ring */}
-        <div className="hero-3d-wrap relative my-2 w-full max-w-3xl">
+        <div className="hero-3d-wrap relative my-1 sm:my-2 w-full max-w-3xl">
           <img
             src="/assets/new-year-2027/decorations/glow-ring.jpg"
             alt=""
             aria-hidden="true"
-            className="asset-deco-mask pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 opacity-30 sm:h-80 sm:w-80"
+            className="asset-deco-mask pointer-events-none absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 opacity-30 sm:h-80 sm:w-80"
           />
           <ThreeDYear
-            className="relative z-10 h-[230px] sm:h-[290px] md:h-[340px] w-full"
+            className="relative z-10 h-[185px] sm:h-[290px] md:h-[340px] w-full"
             scale={1.08}
             isMobile={isMobile}
             reducedMotion={reducedMotion}

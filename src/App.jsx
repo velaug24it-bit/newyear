@@ -12,6 +12,7 @@ import GreetingGenerator from './components/GreetingGenerator';
 import Sunrise from './components/Sunrise';
 import Celebration from './components/Celebration';
 import MusicControls from './components/MusicControls';
+import MobileAppNav from './components/MobileAppNav';
 import Footer from './components/Footer';
 import SharedCardOverlay from './components/SharedCardOverlay';
 import { audioEngine } from './utils/audioEngine';
@@ -95,7 +96,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#05070D] text-white overflow-x-hidden">
+    <div className="relative min-h-[100dvh] bg-[#05070D] text-white overflow-x-clip">
       {/* Direct Shared Card View when opened via shared Promise or Greeting link */}
       <SharedCardOverlay
         sharedCard={sharedCard}
@@ -152,6 +153,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <MobileAppNav />
 
       <MusicControls
         audioEnabled={audioEnabled}
