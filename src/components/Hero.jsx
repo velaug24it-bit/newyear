@@ -1,10 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Compass, Sparkles } from 'lucide-react';
 import ThreeDYear from './ThreeDYear';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero({
   isMobile = false,
@@ -52,20 +49,6 @@ export default function Hero({
           { y: 0, opacity: 1, duration: 0.85 },
           '-=0.7'
         );
-
-      // Cinematic scroll-linked depth fade on Hero backdrop
-      gsap.to('.hero-backdrop-parallax', {
-        y: 80,
-        scale: 1.08,
-        opacity: 0.4,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -83,7 +66,7 @@ export default function Hero({
       className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-20 pb-20 sm:pt-24 sm:pb-16 px-4 sm:px-6"
     >
       {/* Layered Midnight Sky & Supplied Hero Asset Atmosphere */}
-      <div className="hero-backdrop-parallax pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         {/* Starry Midnight Sky Backdrop */}
         <img
           src="/assets/new-year-2027/hero/starry-sky.jpg"
