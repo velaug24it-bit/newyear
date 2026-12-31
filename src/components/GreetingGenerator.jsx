@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Check,
   Copy,
   Download,
   Link2,
+  PenLine,
   RefreshCw,
+  RotateCcw,
   Send,
   Share2,
   Sparkles,
@@ -26,20 +28,24 @@ export default function GreetingGenerator() {
   const [variantIdx, setVariantIdx] = useState(0);
   const [recipientName, setRecipientName] = useState('');
   const [senderName, setSenderName] = useState('');
+  const [customMessage, setCustomMessage] = useState('');
   const [copiedText, setCopiedText] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
   const [shareNote, setShareNote] = useState('');
+  const textareaRef = useRef(null);
 
   const recipientInfo =
     GREETING_RECIPIENTS.find((r) => r.id === selectedType) ||
     GREETING_RECIPIENTS[0];
   const messages = GREETINGS_BY_RECIPIENT[selectedType] || [];
   const baseMessage = messages[variantIdx % messages.length] || '';
+  const isCustomActive = customMessage.trim().length > 0;
+  const activeMessage = isCustomActive ? customMessage.trim() : baseMessage;
 
   const formattedGreeting = [
     recipientName.trim() ? `Dear ${recipientName.trim()},` : null,
-    baseMessage,
+    activeMessage,
     senderName.trim()
       ? `Warmest wishes for 2027,\n${senderName.trim()}`
       : '— Happy New Year 2027 ✨',
@@ -51,7 +57,7 @@ export default function GreetingGenerator() {
     buildShareUrl('greeting', {
       l: recipientInfo.label,
       to: recipientName.trim(),
-      m: baseMessage,
+      m: activeMessage,
       fr: senderName.trim(),
     });
 
@@ -67,8 +73,16 @@ export default function GreetingGenerator() {
   };
 
   const handleNextMessage = () => {
+    setCustomMessage('');
     setVariantIdx((prev) => (prev + 1) % messages.length);
     audioEngine.playChime();
+  };
+
+  const handleEditCurrent = () => {
+    setCustomMessage(baseMessage);
+    setTimeout(() => {
+      textareaRef.current?.focus();
+    }, 50);
   };
 
   const handleDownloadCard = () => {
@@ -76,7 +90,7 @@ export default function GreetingGenerator() {
     const canvas = renderGreetingCardPng({
       recipientLabel: recipientInfo.label,
       recipientName,
-      message: baseMessage,
+      message: activeMessage,
       senderName,
     });
     const link = document.createElement('a');
@@ -119,7 +133,7 @@ export default function GreetingGenerator() {
     const canvas = renderGreetingCardPng({
       recipientLabel: recipientInfo.label,
       recipientName,
-      message: baseMessage,
+      message: activeMessage,
       senderName,
     });
 
@@ -171,7 +185,7 @@ export default function GreetingGenerator() {
             Wish Someone Special
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-[#A7C7E7]/90 sm:text-base">
-            Choose who you are thinking of as 2027 begins, personalize your greeting card, and share a direct link or downloadable PNG card.
+            Choose a curated message or write your own personal note for 2027, then download or share a direct card link.
           </p>
         </motion.div>
 
@@ -237,6 +251,38 @@ export default function GreetingGenerator() {
             </div>
           </div>
 
+          {/* Custom Self-Typed Greeting Message */}
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor="greeting-custom"
+                className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A7C7E7]"
+              >
+                Write Your Own Message (Optional — overrides suggested message)
+              </label>
+              {isCustomActive && (
+                <button
+                  type="button"
+                  onClick={() => setCustomMessage('')}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#D6AD60] hover:text-[#F5E5BE] transition-colors"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Reset to Suggested</span>
+                </button>
+              )}
+            </div>
+            <textarea
+              ref={textareaRef}
+              id="greeting-custom"
+              rows={3}
+              value={customMessage}
+              onChange={(e) => setCustomMessage(e.target.value)}
+              placeholder="Type your own heartfelt 2027 wishes here, or leave blank to use the suggested message below..."
+              maxLength={420}
+              className="mt-1.5 w-full rounded-xl border border-[#D6AD60]/20 bg-[#05070D]/75 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#D6AD60] focus:outline-none resize-none"
+            />
+          </div>
+
           {/* Generated Greeting Card Preview */}
           <div
             className="relative mt-7 overflow-hidden rounded-3xl border border-[#D6AD60]/45 p-7 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
@@ -264,22 +310,38 @@ export default function GreetingGenerator() {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6AD60]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>2027 Greeting Card · {recipientInfo.label}</span>
+                  <span>
+                    2027 Greeting Card · {recipientInfo.label}
+                    {isCustomActive ? ' · Custom' : ''}
+                  </span>
                 </span>
 
-                <button
-                  type="button"
-                  onClick={handleNextMessage}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D6AD60]/40 bg-[#05070D]/70 px-3.5 py-1.5 text-xs font-medium text-[#F5E5BE] transition-colors hover:border-[#F5E5BE] hover:bg-[#D6AD60]/15"
-                >
-                  <RefreshCw className="h-3 w-3 text-[#D6AD60]" />
-                  <span>Another Message</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {!isCustomActive && (
+                    <button
+                      type="button"
+                      onClick={handleEditCurrent}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#D6AD60]/40 bg-[#05070D]/70 px-3.5 py-1.5 text-xs font-medium text-[#F5E5BE] transition-colors hover:border-[#F5E5BE] hover:bg-[#D6AD60]/15"
+                    >
+                      <PenLine className="h-3 w-3 text-[#D6AD60]" />
+                      <span>Edit This</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleNextMessage}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D6AD60]/40 bg-[#05070D]/70 px-3.5 py-1.5 text-xs font-medium text-[#F5E5BE] transition-colors hover:border-[#F5E5BE] hover:bg-[#D6AD60]/15"
+                  >
+                    <RefreshCw className="h-3 w-3 text-[#D6AD60]" />
+                    <span>Another Message</span>
+                  </button>
+                </div>
               </div>
 
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={`${selectedType}-${variantIdx}`}
+                  key={`${selectedType}-${variantIdx}-${isCustomActive ? 'custom' : 'preset'}`}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -363,7 +425,7 @@ export default function GreetingGenerator() {
               )}&body=${encodeURIComponent(
                 `${formattedGreeting}\n\nOpen your 2027 Greeting Card:\n${getShareUrl()}`
               )}`}
-              className="btn-gold-outline inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+              className="btn-gold-outline inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em]"
             >
               <Send className="h-4 w-4 text-[#D6AD60]" />
               <span>Email</span>
